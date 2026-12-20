@@ -6,6 +6,7 @@ import picocolors from 'picocolors'
 import prettyQuick from './index.js'
 
 const args = mri(process.argv.slice(2), {
+  string: ['branch'],
   alias: {
     'resolve-config': 'resolveConfig',
     'ignore-path': 'ignorePath',
@@ -54,8 +55,20 @@ const main = async () => {
     onStageFiles(files) {
       console.log(`🏗️  Staging changed ${files.length} files.`)
     },
+  }).catch((error: unknown) => {
+    if (
+      !(error instanceof Error) ||
+      error.name !== 'PrettyQuickGitBranchError'
+    ) {
+      throw error
+    }
+    console.error(error.message)
+    process.exitCode = 1
   })
 
+  if (!prettyQuickResult) {
+    return
+  }
   if (prettyQuickResult.success) {
     console.log('✅  Everything is awesome!')
   } else {
