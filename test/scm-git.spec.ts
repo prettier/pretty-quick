@@ -346,29 +346,31 @@ describe('with git', () => {
 
   test('with --ignore-path array combines patterns from multiple files in the repositories root', async () => {
     const onFoundChangedFiles = jest.fn()
-    mockGitFs('', {
+    mockGitFs('./keep.js\n', {
       '/.ignoreA': '*.md',
       '/.ignoreB': 'foo.js',
+      '/keep.js': 'keep()',
     })
     await prettyQuick('/sub-directory/', {
       since: 'banana',
       onFoundChangedFiles,
-      ignorePath: ['/.ignoreA', '/.ignoreB'],
+      ignorePath: ['/.ignoreA', '/.ignoreB', '/.missingIgnore'],
     })
-    expect(onFoundChangedFiles).toHaveBeenCalledWith([])
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
   })
 
   test('with --ignore-path array combines patterns from multiple files in the working directory', async () => {
     const onFoundChangedFiles = jest.fn()
-    mockGitFs('', {
+    mockGitFs('./keep.js\n', {
       '/sub-directory/.ignoreA': '*.md',
       '/sub-directory/.ignoreB': 'foo.js',
+      '/keep.js': 'keep()',
     })
     await prettyQuick('/sub-directory/', {
       since: 'banana',
       onFoundChangedFiles,
       ignorePath: ['/.ignoreA', '/.ignoreB'],
     })
-    expect(onFoundChangedFiles).toHaveBeenCalledWith([])
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
   })
 })
