@@ -7,7 +7,7 @@ export interface PrettyQuickOptions {
   branch: string
   bail: boolean
   check: boolean
-  ignorePath: string
+  ignorePath: string[] | string
   resolveConfig: boolean
   verbose: boolean
   onFoundSinceRevision(name: string, revision: string | null): void

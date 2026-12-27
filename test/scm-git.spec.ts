@@ -343,4 +343,32 @@ describe('with git', () => {
     })
     expect(onWriteFile.mock.calls).toEqual([['./foo.js']])
   })
+
+  test('with --ignore-path array combines patterns from multiple files in the repositories root', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('', {
+      '/.ignoreA': '*.md',
+      '/.ignoreB': 'foo.js',
+    })
+    await prettyQuick('/sub-directory/', {
+      since: 'banana',
+      onFoundChangedFiles,
+      ignorePath: ['/.ignoreA', '/.ignoreB'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith([])
+  })
+
+  test('with --ignore-path array combines patterns from multiple files in the working directory', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('', {
+      '/sub-directory/.ignoreA': '*.md',
+      '/sub-directory/.ignoreB': 'foo.js',
+    })
+    await prettyQuick('/sub-directory/', {
+      since: 'banana',
+      onFoundChangedFiles,
+      ignorePath: ['/.ignoreA', '/.ignoreB'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith([])
+  })
 })

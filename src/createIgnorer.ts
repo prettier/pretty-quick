@@ -8,15 +8,23 @@ import ignore from 'ignore'
 
 export default async function createIgnorer(
   directory: string,
-  filename = '.prettierignore',
+  filename: string[] | string = '.prettierignore',
 ) {
-  const file = path.join(directory, filename)
+  const filenames = Array.isArray(filename) ? filename : [filename]
+  const patterns: string[] = []
 
-  if (tryFile(file)) {
-    const text = await fs.readFile(file, 'utf8')
-    const filter = ignore().add(text).createFilter()
-    return (filepath: string) => filter(path.join(filepath))
+  for (const name of filenames) {
+    const file = path.join(directory, name)
+
+    if (tryFile(file)) {
+      patterns.push(await fs.readFile(file, 'utf8'))
+    }
   }
 
-  return () => true
+  if (patterns.length === 0) {
+    return () => true
+  }
+
+  const filter = ignore().add(patterns.join('\n')).createFilter()
+  return (filepath: string) => filter(path.join(filepath))
 }

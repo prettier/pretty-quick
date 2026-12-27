@@ -138,6 +138,12 @@ For example `pretty-quick --since HEAD` will format only staged files.
 Check an alternative file for ignoring files with the same format as [`.prettierignore`](https://prettier.io/docs/en/ignore#ignoring-files).
 For example `pretty-quick --ignore-path .gitignore`
 
+Can be specified multiple times to combine the patterns from several ignore files:
+
+```sh
+pretty-quick --ignore-path .eslintignore --ignore-path .prettierignore
+```
+
 ## Configuration and Ignore Files
 
 `pretty-quick` will respect your [`.prettierrc`](https://prettier.io/docs/en/configuration), [`.prettierignore`](https://prettier.io/docs/en/ignore#ignoring-files), and [`.editorconfig`](http://editorconfig.org/) files if you don't use `--ignore-path` . Configuration files will be found by searching up the file system. `.prettierignore` files are only found from the repository root and the working directory that the command was executed from.
