@@ -373,4 +373,19 @@ describe('with git', () => {
     })
     expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
   })
+
+  test('with --ignore-path array keeps negations local to each file', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./keep.js\n', {
+      '/.ignoreA': '*.md\nfoo.js',
+      '/.ignoreB': '!foo.js',
+      '/keep.js': 'keep()',
+    })
+    await prettyQuick('/sub-directory/', {
+      since: 'banana',
+      onFoundChangedFiles,
+      ignorePath: ['/.ignoreA', '/.ignoreB'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
+  })
 })
