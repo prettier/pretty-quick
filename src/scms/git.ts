@@ -23,6 +23,28 @@ const runGit = (directory: string, args: string[]) =>
 
 const getLines = (tinyexecOutput: Output) => tinyexecOutput.stdout.split('\n')
 
+const getDefaultBranch = async (directory: string) => {
+  const config = await runGit(directory, [
+    'config',
+    '--get',
+    'init.defaultBranch',
+  ])
+  const branch = config.stdout.trim()
+  if (!branch) {
+    return 'master'
+  }
+
+  // An existing repository may predate the user's Git configuration.
+  const ref = `refs/heads/${branch}`
+  const { exitCode } = await runGit(directory, [
+    'show-ref',
+    '--verify',
+    '--quiet',
+    ref,
+  ])
+  return exitCode === 0 ? ref : 'master'
+}
+
 export const getSinceRevision = async (
   directory: string,
   { staged, branch }: { staged?: boolean; branch?: string },
@@ -33,7 +55,7 @@ export const getSinceRevision = async (
       const revisionOutput = await runGit(directory, [
         'merge-base',
         'HEAD',
-        branch || 'master',
+        branch || (await getDefaultBranch(directory)),
       ])
       revision = revisionOutput.stdout.trim()
     }

@@ -79,7 +79,7 @@ Use with the `--staged` flag to skip re-staging files after formatting.
 
 ### `--branch`
 
-When not in `staged` pre-commit mode, use this flag to compare changes with the specified branch. Defaults to `master` (git) / `default` (hg) branch.
+When not in `staged` pre-commit mode, use this flag to compare changes with the specified branch. Git uses `init.defaultBranch` if that branch exists locally and falls back to `master` otherwise. Mercurial defaults to `default`.
 
 ### `--pattern`
 
