@@ -1,0 +1,27 @@
+import mock from 'mock-fs'
+import { format, resolveConfig } from 'prettier'
+
+import processFiles from 'pretty-quick/processFiles'
+
+afterEach(() => mock.restore())
+
+test('includes the path of the file Prettier could not format', async () => {
+  mock({ 'broken.js': 'const =' })
+  const error = new SyntaxError('Unexpected token')
+  ;(format as jest.Mock).mockRejectedValueOnce(error)
+
+  await expect(processFiles('.', ['broken.js'])).rejects.toMatchObject({
+    message: 'broken.js: Unexpected token',
+    cause: error,
+  })
+})
+
+test('identifies the input when config resolution fails', async () => {
+  const error = new Error('Invalid config')
+  ;(resolveConfig as jest.Mock).mockRejectedValueOnce(error)
+
+  await expect(processFiles('.', ['src/file.js'])).rejects.toMatchObject({
+    message: 'src/file.js: Invalid config',
+    cause: error,
+  })
+})
