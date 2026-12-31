@@ -25,3 +25,12 @@ test('identifies the input when config resolution fails', async () => {
     cause: error,
   })
 })
+
+test('preserves a thrown value without a string representation', async () => {
+  const reason: unknown = Object.create(null)
+  ;(resolveConfig as jest.Mock).mockRejectedValueOnce(reason)
+
+  const result = processFiles('.', ['broken.js'])
+  await expect(result).rejects.toThrow('broken.js: Unknown error')
+  await expect(result).rejects.toHaveProperty('cause', reason)
+})
