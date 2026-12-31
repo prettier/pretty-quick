@@ -5,6 +5,10 @@ import { Output, exec } from 'tinyexec'
 
 export const name = 'git'
 
+class PrettyQuickGitBranchError extends Error {
+  override name = 'PrettyQuickGitBranchError'
+}
+
 export const detect = (directory: string) => {
   const found = findUp({
     entry: path.resolve(directory),
@@ -30,12 +34,28 @@ export const getSinceRevision = async (
   try {
     let revision = 'HEAD'
     if (!staged) {
+      if (
+        branch !== undefined &&
+        (typeof branch !== 'string' || !branch.trim())
+      ) {
+        throw new PrettyQuickGitBranchError(
+          '--branch requires exactly one non-empty Git ref.',
+        )
+      }
+
       const revisionOutput = await runGit(directory, [
         'merge-base',
         'HEAD',
-        branch || 'master',
+        branch ?? 'master',
       ])
       revision = revisionOutput.stdout.trim()
+      if (branch !== undefined && !revision) {
+        throw new PrettyQuickGitBranchError(
+          'Cannot find a Git merge base with ' +
+            JSON.stringify(branch) +
+            '. Make sure the branch and its history are available locally.',
+        )
+      }
     }
 
     const revParseOutput = await runGit(directory, [
@@ -46,6 +66,9 @@ export const getSinceRevision = async (
     return revParseOutput.stdout.trim()
   } catch (err) {
     const error = err as Error
+    if (error instanceof PrettyQuickGitBranchError) {
+      throw error
+    }
     if (
       /HEAD/.test(error.message) ||
       (staged && /Needed a single revision/.test(error.message))

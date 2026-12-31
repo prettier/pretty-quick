@@ -6,6 +6,12 @@ import * as tinyexec from 'tinyexec'
 
 import prettyQuick from 'pretty-quick'
 
+const gitOutput = (stdout = ''): tinyexec.Output => ({
+  stdout,
+  stderr: '',
+  exitCode: 0,
+})
+
 const mockGitFs = (
   additionalUnstaged = '',
   additionalFiles?: FileSystem.DirectoryItems,
@@ -77,6 +83,77 @@ describe('with git', () => {
         nodeOptions: { cwd: '/' },
       },
     )
+  })
+
+  test('rejects an explicit Git ref that has no merge base', async () => {
+    mock({ '/.git': {} })
+    const branch = 'missing-HEAD-base'
+    const onFoundSinceRevision = jest.fn()
+    const exec = jest.spyOn(tinyexec, 'exec')
+    exec.mockResolvedValue({
+      stdout: '',
+      stderr: 'fatal: Not a valid object name missing-HEAD-base',
+      exitCode: 128,
+    })
+
+    await expect(
+      prettyQuick('root', { branch, onFoundSinceRevision }),
+    ).rejects.toMatchObject({
+      name: 'PrettyQuickGitBranchError',
+      message:
+        'Cannot find a Git merge base with "missing-HEAD-base". Make sure the branch and its history are available locally.',
+    })
+    expect(onFoundSinceRevision).not.toHaveBeenCalled()
+    expect(exec).toHaveBeenCalledTimes(1)
+  })
+
+  test.each([
+    ['empty', ''],
+    ['whitespace only', '   '],
+    ['non-string', true],
+    ['repeated', ['master', 'main']],
+  ])(
+    'rejects a %s explicit branch before running Git',
+    async (_label, value) => {
+      mock({ '/.git': {} })
+      const exec = jest.spyOn(tinyexec, 'exec')
+
+      await expect(
+        prettyQuick('root', { branch: value as string }),
+      ).rejects.toThrow('--branch requires exactly one non-empty Git ref.')
+      expect(exec).not.toHaveBeenCalled()
+    },
+  )
+
+  test.each([{ since: 'HEAD' }, { staged: true }])(
+    'does not validate an unused explicit branch with %o',
+    async options => {
+      mock({ '/.git': {} })
+      const exec = jest.spyOn(tinyexec, 'exec')
+      exec.mockResolvedValue(gitOutput())
+
+      await expect(
+        prettyQuick('root', { ...options, branch: '' }),
+      ).resolves.toEqual({ success: true, errors: [] })
+      expect(
+        exec.mock.calls.every(([, args]) => args?.[0] !== 'merge-base'),
+      ).toBe(true)
+    },
+  )
+
+  test.each(['true', '123'])('accepts the literal Git ref %s', async branch => {
+    mock({ '/.git': {} })
+    const exec = jest.spyOn(tinyexec, 'exec')
+    exec
+      .mockResolvedValueOnce(gitOutput('0123abcd'))
+      .mockResolvedValueOnce(gitOutput('0123abcd'))
+      .mockResolvedValue(gitOutput())
+
+    await expect(prettyQuick('root', { branch })).resolves.toEqual({
+      success: true,
+      errors: [],
+    })
+    expect(exec.mock.calls[0]?.[1]).toEqual(['merge-base', 'HEAD', branch])
   })
 
   test('with --staged does NOT call `git merge-base`', async () => {
