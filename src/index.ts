@@ -44,7 +44,7 @@ export = async function prettyQuick(
   const cwdIgnorer =
     currentDirectory === directory
       ? () => true
-      : await createIgnorer(currentDirectory, ignorePath)
+      : await createIgnorer(currentDirectory, ignorePath, directory)
 
   const patternMatcher = createMatcher(pattern)
 
