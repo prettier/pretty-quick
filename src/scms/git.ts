@@ -88,6 +88,10 @@ export const getChangedFiles = async (
 export const getUnstagedChangedFiles = (directory: string) =>
   getChangedFiles(directory, null, false)
 
+/** Every file the repository tracks, for a full check. */
+export const getTrackedFiles = async (directory: string) =>
+  getLines(await runGit(directory, ['ls-files'])).filter(Boolean)
+
 export const stageFiles = async (directory: string, files: string[]) => {
   const maxArguments = 100
   const result = files.reduce<string[][]>((resultArray, file, index) => {

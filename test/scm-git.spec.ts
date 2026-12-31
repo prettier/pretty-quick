@@ -25,7 +25,11 @@ const mockGitFs = (
     }
     switch (args[0]) {
       case 'ls-files': {
-        return { stdout: '' }
+        return {
+          stdout: args.includes('--others')
+            ? ''
+            : './raz.js\n./foo.js\n./bar.md\n./clean.js\n',
+        }
       }
       case 'diff': {
         return args[2] === '--cached'
@@ -372,6 +376,36 @@ describe('with git', () => {
       ignorePath: ['/.ignoreA', '/.ignoreB'],
     })
     expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
+  })
+
+  test('with --trigger-full-check checks every tracked file when a given file changed', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./pnpm-lock.yaml\n', {
+      '/pnpm-lock.yaml': '',
+      '/clean.js': 'clean()',
+    })
+    await prettyQuick('root', {
+      since: 'banana',
+      onFoundChangedFiles,
+      triggerFullCheck: 'pnpm-lock.yaml',
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith([
+      './raz.js',
+      './foo.js',
+      './bar.md',
+      './clean.js',
+    ])
+  })
+
+  test('with --trigger-full-check keeps the diff when no given file changed', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('', { '/clean.js': 'clean()' })
+    await prettyQuick('root', {
+      since: 'banana',
+      onFoundChangedFiles,
+      triggerFullCheck: ['pnpm-lock.yaml', '.prettierrc'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./foo.js', './bar.md'])
   })
 
   test('with --ignore-path array keeps negations local to each file', async () => {
