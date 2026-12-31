@@ -6,6 +6,7 @@ export default [
     rules: {
       '@typescript-eslint/no-duplicate-type-constituents': 'off',
       'unicorn-x/prefer-node-protocol': 'off',
+      'unicorn-x/prefer-top-level-await': 'off',
     },
   },
 ]

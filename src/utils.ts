@@ -11,8 +11,8 @@ export const withFileContext =
   async (file: string) => {
     try {
       return await operation(file)
-    } catch (cause) {
-      const detail = cause instanceof Error ? cause.message : String(cause)
-      throw Object.assign(new Error(`${file}: ${detail}`), { cause })
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error)
+      throw Object.assign(new Error(`${file}: ${detail}`), { cause: error })
     }
   }
