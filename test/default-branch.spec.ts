@@ -20,6 +20,20 @@ test('uses the configured default branch when it exists locally', async () => {
   ])
 })
 
+test.each(['\n', '\r\n'])(
+  'preserves non-breaking spaces in branch names before %j',
+  async eol => {
+    const branch = '\u00a0trunk\u00a0'
+    git.mockReturnValueOnce({ stdout: branch + eol, exitCode: 0 })
+    await getSinceRevision('.', {})
+    expect(git.mock.calls.map(([, args]) => args)).toContainEqual([
+      'merge-base',
+      'HEAD',
+      `refs/heads/${branch}`,
+    ])
+  },
+)
+
 test('falls back to master when the configured branch is absent', async () => {
   git
     .mockReturnValueOnce({ stdout: 'trunk\n', exitCode: 0 })

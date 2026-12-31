@@ -29,7 +29,7 @@ const getDefaultBranch = async (directory: string) => {
     '--get',
     'init.defaultBranch',
   ])
-  const branch = config.stdout.trim()
+  const branch = config.stdout.replace(/\r?\n$/, '')
   if (!branch) {
     return 'master'
   }
