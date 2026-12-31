@@ -6,9 +6,15 @@ export const filterAsync = async <T>(
   return items.filter((_, i) => boolItems[i])
 }
 
+const isError =
+  typeof Error.isError === 'function'
+    ? // eslint-disable-next-line @typescript-eslint/unbound-method
+      Error.isError
+    : (error: unknown): error is Error => error instanceof Error
+
 const getErrorDetail = (error: unknown) => {
   try {
-    return String(error instanceof Error ? error.message : error)
+    return isError(error) ? error.message : String(error)
   } catch {
     return 'Unknown error'
   }
@@ -20,7 +26,8 @@ export const withFileContext =
     try {
       return await operation(file)
     } catch (error) {
-      const detail = getErrorDetail(error)
-      throw Object.assign(new Error(`${file}: ${detail}`), { cause: error })
+      throw Object.assign(new Error(`${file}: ${getErrorDetail(error)}`), {
+        cause: error,
+      })
     }
   }
