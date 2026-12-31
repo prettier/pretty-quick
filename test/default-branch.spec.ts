@@ -4,7 +4,7 @@ import { getSinceRevision } from 'pretty-quick/scms/git'
 
 jest.mock('tinyexec')
 
-const git = exec as jest.Mock
+const git = exec as jest.Mock<unknown, [string, string[]]>
 
 beforeEach(() => {
   git.mockReset().mockReturnValue({ stdout: 'abc123\n', exitCode: 0 })
@@ -23,7 +23,7 @@ test('uses the configured default branch when it exists locally', async () => {
 test.each(['\n', '\r\n'])(
   'preserves non-breaking spaces in branch names before %j',
   async eol => {
-    const branch = '\u00a0trunk\u00a0'
+    const branch = '\u00A0trunk\u00A0'
     git.mockReturnValueOnce({ stdout: branch + eol, exitCode: 0 })
     await getSinceRevision('.', {})
     expect(git.mock.calls.map(([, args]) => args)).toContainEqual([
