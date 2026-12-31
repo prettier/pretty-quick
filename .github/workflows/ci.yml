@@ -37,6 +37,13 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: yarn
 
+      - name: Use legacy build toolchain on Node.js < 22
+        if: ${{ matrix.node < 22 }}
+        run: |
+          npm pkg set resolutions.rolldown=1.0.0-beta.43
+          yarn add -D tsdown@0.13.4 npm-run-all2@8
+          yarn --no-immutable
+
       - name: Install Dependencies
         run: yarn --immutable
 
@@ -47,6 +54,7 @@ jobs:
         run: yarn test
 
       - name: Lint
+        if: ${{ matrix.node == 24 }}
         run: yarn lint
         env:
           EFF_NO_LINK_RULES: true

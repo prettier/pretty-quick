@@ -2,7 +2,9 @@
   // used by all files but do not includes paths
   "extends": "@1stg/tsconfig/node",
   "compilerOptions": {
+    "moduleResolution": "bundler",
     // https://github.com/microsoft/TypeScript/wiki/Node-Target-Mapping#node-14
-    "target": "ES2020"
+    "target": "ES2020",
+    "types": ["jest", "node"]
   }
 }
