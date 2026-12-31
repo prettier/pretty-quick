@@ -1,4 +1,4 @@
-import { defineConfig, type UserConfig } from 'tsdown/config'
+import { defineConfig, type UserConfig } from 'tsdown'
 
 const sharedConfig: UserConfig = {
   outDir: 'lib',

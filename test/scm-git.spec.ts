@@ -163,7 +163,7 @@ describe('with git', () => {
     await prettyQuick('root', { since: 'banana', onWriteFile })
     expect(onWriteFile).toHaveBeenCalledWith('./foo.js')
     expect(onWriteFile).toHaveBeenCalledWith('./bar.md')
-    expect(onWriteFile.mock.calls.length).toBe(2)
+    expect(onWriteFile.mock.calls).toHaveLength(2)
   })
 
   test('calls onWriteFile with changed files for the given pattern', async () => {
