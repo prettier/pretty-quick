@@ -34,3 +34,14 @@ test('preserves a thrown value without a string representation', async () => {
   await expect(result).rejects.toThrow('broken.js: Unknown error')
   await expect(result).rejects.toHaveProperty('cause', reason)
 })
+
+test('keeps file context for an error with a symbol message', async () => {
+  const error = Object.defineProperty(new Error('config'), 'message', {
+    value: Symbol('config'),
+  })
+  ;(resolveConfig as jest.Mock).mockRejectedValueOnce(error)
+
+  const result = processFiles('.', ['config.js'])
+  await expect(result).rejects.toThrow('config.js: Symbol(config)')
+  await expect(result).rejects.toHaveProperty('cause', error)
+})

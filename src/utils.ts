@@ -14,7 +14,7 @@ const isError =
 
 const getErrorDetail = (error: unknown) => {
   try {
-    return isError(error) ? error.message : String(error)
+    return String(isError(error) ? error.message : error)
   } catch {
     return 'Unknown error'
   }
