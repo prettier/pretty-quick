@@ -25,9 +25,12 @@ const mockGitFs = (
     }
     switch (args[0]) {
       case 'ls-files': {
+        if (args.includes('--others')) {
+          return { stdout: '' }
+        }
         return {
-          stdout: args.includes('--others')
-            ? ''
+          stdout: args.includes('-z')
+            ? './raz.js\0./foo.js\0./bar.md\0./clean.js\0./deleted.js\0'
             : './raz.js\n./foo.js\n./bar.md\n./clean.js\n',
         }
       }
@@ -404,6 +407,16 @@ describe('with git', () => {
       since: 'banana',
       onFoundChangedFiles,
       triggerFullCheck: ['pnpm-lock.yaml', '.prettierrc'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./foo.js', './bar.md'])
+  })
+
+  test('keeps the diff when --trigger-full-check is not set', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('', { '/clean.js': 'clean()' })
+    await prettyQuick('root', {
+      since: 'banana',
+      onFoundChangedFiles,
     })
     expect(onFoundChangedFiles).toHaveBeenCalledWith(['./foo.js', './bar.md'])
   })

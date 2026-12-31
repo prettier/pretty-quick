@@ -1,3 +1,4 @@
+import fs from 'fs'
 import path from 'path'
 
 import { findUp } from '@pkgr/core'
@@ -88,9 +89,12 @@ export const getChangedFiles = async (
 export const getUnstagedChangedFiles = (directory: string) =>
   getChangedFiles(directory, null, false)
 
-/** Every file the repository tracks, for a full check. */
+/** Every tracked file that exists in the working tree, for a full check. */
 export const getTrackedFiles = async (directory: string) =>
-  getLines(await runGit(directory, ['ls-files'])).filter(Boolean)
+  (await runGit(directory, ['ls-files', '-z'])).stdout
+    .split('\0')
+    .filter(Boolean)
+    .filter(file => fs.existsSync(path.join(directory, file)))
 
 export const stageFiles = async (directory: string, files: string[]) => {
   const maxArguments = 100

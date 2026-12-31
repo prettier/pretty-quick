@@ -61,12 +61,18 @@ export = async function prettyQuick(
   // A change to one of these files (a lockfile, the prettier config) means
   // files that did not change can now format differently, so the whole
   // repository is checked instead of only the diff.
-  const triggersFullCheck = createMatcher(triggerFullCheck)
+  const hasTriggerFullCheck =
+    (typeof triggerFullCheck === 'string' && triggerFullCheck.length > 0) ||
+    (Array.isArray(triggerFullCheck) && triggerFullCheck.length > 0)
+  const triggersFullCheck = hasTriggerFullCheck
+    ? createMatcher(triggerFullCheck)
+    : () => false
   // The name matches too, so `pnpm-lock.yaml` catches that file in any directory.
   const changedFileTriggersFullCheck = (file: string) =>
     triggersFullCheck(file) || triggersFullCheck(path.basename(file))
   const changedFiles = await filterAsync(
-    (unfilteredChangedFiles.some(changedFileTriggersFullCheck)
+    (hasTriggerFullCheck &&
+    unfilteredChangedFiles.some(changedFileTriggersFullCheck)
       ? await scm.getTrackedFiles(directory)
       : unfilteredChangedFiles
     )
