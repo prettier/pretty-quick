@@ -318,6 +318,17 @@ describe('with git', () => {
     expect(onWriteFile.mock.calls).toEqual([['./foo.js']])
   })
 
+  test('matches anchored working-directory rules relative to that directory', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./webapp/index.js\n./webapp/foo/test.js\n', {
+      '/webapp/.prettierignore': '/*\n!/foo',
+      '/webapp/index.js': 'index()',
+      '/webapp/foo/test.js': 'test()',
+    })
+    await prettyQuick('/webapp', { since: 'banana', onFoundChangedFiles })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./webapp/foo/test.js'])
+  })
+
   test('with --ignore-path to ignore files matching patterns from the repositories root .ignorePath', async () => {
     const onWriteFile = jest.fn()
     mockGitFs('', {
