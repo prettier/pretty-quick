@@ -343,4 +343,49 @@ describe('with git', () => {
     })
     expect(onWriteFile.mock.calls).toEqual([['./foo.js']])
   })
+
+  test('with --ignore-path array combines patterns from multiple files in the repositories root', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./keep.js\n', {
+      '/.ignoreA': '*.md',
+      '/.ignoreB': 'foo.js',
+      '/keep.js': 'keep()',
+    })
+    await prettyQuick('/sub-directory/', {
+      since: 'banana',
+      onFoundChangedFiles,
+      ignorePath: ['/.ignoreA', '/.ignoreB', '/.missingIgnore'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
+  })
+
+  test('with --ignore-path array combines patterns from multiple files in the working directory', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./keep.js\n', {
+      '/sub-directory/.ignoreA': '*.md',
+      '/sub-directory/.ignoreB': 'foo.js',
+      '/keep.js': 'keep()',
+    })
+    await prettyQuick('/sub-directory/', {
+      since: 'banana',
+      onFoundChangedFiles,
+      ignorePath: ['/.ignoreA', '/.ignoreB'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
+  })
+
+  test('with --ignore-path array keeps negations local to each file', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./keep.js\n', {
+      '/.ignoreA': '*.md\nfoo.js',
+      '/.ignoreB': '!foo.js',
+      '/keep.js': 'keep()',
+    })
+    await prettyQuick('/sub-directory/', {
+      since: 'banana',
+      onFoundChangedFiles,
+      ignorePath: ['/.ignoreA', '/.ignoreB'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
+  })
 })
