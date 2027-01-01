@@ -88,7 +88,7 @@ For example `pretty-quick --pattern "**/*.*(js|jsx)"` or `pretty-quick --pattern
 
 ### `--verbose`
 
-Outputs the name of each file right before it is processed. This can be useful if Prettier throws an error and you can't identify which file is causing the problem.
+Outputs the name of each file right before it is processed. Formatting errors include the affected file path even without this flag.
 
 ### `--bail`
 

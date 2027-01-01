@@ -4,7 +4,7 @@ import isSupportedExtension from './isSupportedExtension.js'
 import processFiles from './processFiles.js'
 import scms from './scms/index.js'
 import { PrettyQuickOptions } from './types.js'
-import { filterAsync } from './utils.js'
+import { filterAsync, withFileContext } from './utils.js'
 
 export = async function prettyQuick(
   currentDirectory: string,
@@ -48,7 +48,9 @@ export = async function prettyQuick(
 
   const patternMatcher = createMatcher(pattern)
 
-  const isFileSupportedExtension = isSupportedExtension(resolveConfig)
+  const isFileSupportedExtension = withFileContext(
+    isSupportedExtension(resolveConfig),
+  )
 
   const unfilteredChangedFiles = await scm.getChangedFiles(
     directory,
