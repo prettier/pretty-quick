@@ -53,19 +53,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@1stg/oxlint-config@npm:^1.0.0":
-  version: 1.3.0
-  resolution: "@1stg/oxlint-config@npm:1.3.0"
+"@1stg/oxlint-config@npm:^1.4.0":
+  version: 1.4.0
+  resolution: "@1stg/oxlint-config@npm:1.4.0"
   dependencies:
     "@pkgr/utils": "npm:^4.1.0"
-    oxlint-config-recommended: "npm:^1.2.1"
+    oxlint-config-recommended: "npm:^1.3.0"
   peerDependencies:
-    oxlint: ">=1.89.0"
+    oxlint: ">=1.92.0"
     oxlint-tsgolint: ^7.0.2005
+    tsrs: ">=7.1.0"
   peerDependenciesMeta:
     oxlint-tsgolint:
       optional: true
-  checksum: 10c0/bdbe8d217a75100429d85b41060a7d8d5c19739002da4b343394d4e10c5b3cae4291e0c70a45b2f903c678d7d7fa2a3bb92390f3eb8181c6eee9013bdc0984a9
+    tsrs:
+      optional: true
+  checksum: 10c0/295df7d930075a2c5bfa26dec5412503effb8275d17c30f7b5331c91d0477c7a988f4c14531cc7c950dfd0469758316da028feb4fdce62472d06172c70eb9cb5
   languageName: node
   linkType: hard
 
@@ -1558,48 +1561,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxlint-tsgolint/darwin-arm64@npm:7.1.2000":
-  version: 7.1.2000
-  resolution: "@oxlint-tsgolint/darwin-arm64@npm:7.1.2000"
-  conditions: os=darwin & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxlint-tsgolint/darwin-x64@npm:7.1.2000":
-  version: 7.1.2000
-  resolution: "@oxlint-tsgolint/darwin-x64@npm:7.1.2000"
-  conditions: os=darwin & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@oxlint-tsgolint/linux-arm64@npm:7.1.2000":
-  version: 7.1.2000
-  resolution: "@oxlint-tsgolint/linux-arm64@npm:7.1.2000"
-  conditions: os=linux & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxlint-tsgolint/linux-x64@npm:7.1.2000":
-  version: 7.1.2000
-  resolution: "@oxlint-tsgolint/linux-x64@npm:7.1.2000"
-  conditions: os=linux & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@oxlint-tsgolint/win32-arm64@npm:7.1.2000":
-  version: 7.1.2000
-  resolution: "@oxlint-tsgolint/win32-arm64@npm:7.1.2000"
-  conditions: os=win32 & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxlint-tsgolint/win32-x64@npm:7.1.2000":
-  version: 7.1.2000
-  resolution: "@oxlint-tsgolint/win32-x64@npm:7.1.2000"
-  conditions: os=win32 & cpu=x64
-  languageName: node
-  linkType: hard
-
 "@oxlint/binding-android-arm-eabi@npm:1.100.0":
   version: 1.100.0
   resolution: "@oxlint/binding-android-arm-eabi@npm:1.100.0"
@@ -2124,6 +2085,62 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tsrs/darwin-arm64@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/darwin-arm64@npm:7.1.2"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tsrs/darwin-x64@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/darwin-x64@npm:7.1.2"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-arm64-gnu@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/linux-arm64-gnu@npm:7.1.2"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-arm64-musl@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/linux-arm64-musl@npm:7.1.2"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-x64-gnu@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/linux-x64-gnu@npm:7.1.2"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-x64-musl@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/linux-x64-musl@npm:7.1.2"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tsrs/win32-arm64@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/win32-arm64@npm:7.1.2"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tsrs/win32-x64@npm:7.1.2":
+  version: 7.1.2
+  resolution: "@tsrs/win32-x64@npm:7.1.2"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@types/babel__core@npm:^7.20.5":
   version: 7.20.5
   resolution: "@types/babel__core@npm:7.20.5"
@@ -2248,80 +2265,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript/native@npm:typescript@^7.1.2":
-  version: 7.1.2
-  resolution: "typescript@npm:7.1.2"
-  dependencies:
-    "@typescript/typescript-aix-ppc64": "npm:7.1.2"
-    "@typescript/typescript-android-arm64": "npm:7.1.2"
-    "@typescript/typescript-darwin-arm64": "npm:7.1.2"
-    "@typescript/typescript-darwin-x64": "npm:7.1.2"
-    "@typescript/typescript-freebsd-arm64": "npm:7.1.2"
-    "@typescript/typescript-freebsd-x64": "npm:7.1.2"
-    "@typescript/typescript-linux-arm": "npm:7.1.2"
-    "@typescript/typescript-linux-arm64": "npm:7.1.2"
-    "@typescript/typescript-linux-loong64": "npm:7.1.2"
-    "@typescript/typescript-linux-mips64el": "npm:7.1.2"
-    "@typescript/typescript-linux-ppc64": "npm:7.1.2"
-    "@typescript/typescript-linux-riscv64": "npm:7.1.2"
-    "@typescript/typescript-linux-s390x": "npm:7.1.2"
-    "@typescript/typescript-linux-x64": "npm:7.1.2"
-    "@typescript/typescript-netbsd-arm64": "npm:7.1.2"
-    "@typescript/typescript-netbsd-x64": "npm:7.1.2"
-    "@typescript/typescript-openbsd-arm64": "npm:7.1.2"
-    "@typescript/typescript-openbsd-x64": "npm:7.1.2"
-    "@typescript/typescript-sunos-x64": "npm:7.1.2"
-    "@typescript/typescript-win32-arm64": "npm:7.1.2"
-    "@typescript/typescript-win32-x64": "npm:7.1.2"
-  dependenciesMeta:
-    "@typescript/typescript-aix-ppc64":
-      optional: true
-    "@typescript/typescript-android-arm64":
-      optional: true
-    "@typescript/typescript-darwin-arm64":
-      optional: true
-    "@typescript/typescript-darwin-x64":
-      optional: true
-    "@typescript/typescript-freebsd-arm64":
-      optional: true
-    "@typescript/typescript-freebsd-x64":
-      optional: true
-    "@typescript/typescript-linux-arm":
-      optional: true
-    "@typescript/typescript-linux-arm64":
-      optional: true
-    "@typescript/typescript-linux-loong64":
-      optional: true
-    "@typescript/typescript-linux-mips64el":
-      optional: true
-    "@typescript/typescript-linux-ppc64":
-      optional: true
-    "@typescript/typescript-linux-riscv64":
-      optional: true
-    "@typescript/typescript-linux-s390x":
-      optional: true
-    "@typescript/typescript-linux-x64":
-      optional: true
-    "@typescript/typescript-netbsd-arm64":
-      optional: true
-    "@typescript/typescript-netbsd-x64":
-      optional: true
-    "@typescript/typescript-openbsd-arm64":
-      optional: true
-    "@typescript/typescript-openbsd-x64":
-      optional: true
-    "@typescript/typescript-sunos-x64":
-      optional: true
-    "@typescript/typescript-win32-arm64":
-      optional: true
-    "@typescript/typescript-win32-x64":
-      optional: true
-  bin:
-    tsc: bin/tsc
-  checksum: 10c0/88662f8805c9869218d3b006a4ff760383cb91ffc66f47acd36353582ccea1449b0ee43a814a3299f5af84e6ae3edb2bf09efb1553777780e739daa563e3f33e
-  languageName: node
-  linkType: hard
-
 "@typescript/old@npm:typescript@^6":
   version: 6.0.3
   resolution: "typescript@npm:6.0.3"
@@ -2329,153 +2272,6 @@ __metadata:
     tsc: bin/tsc
     tsserver: bin/tsserver
   checksum: 10c0/4a25ff5045b984370f48f196b3a0120779b1b343d40b9a68d114ea5e5fff099809b2bb777576991a63a5cd59cf7bffd96ff6fe10afcefbcb8bd6fb96ad4b6606
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-aix-ppc64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-aix-ppc64@npm:7.1.2"
-  conditions: os=aix & cpu=ppc64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-android-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-android-arm64@npm:7.1.2"
-  conditions: os=android & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-darwin-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-darwin-arm64@npm:7.1.2"
-  conditions: os=darwin & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-darwin-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-darwin-x64@npm:7.1.2"
-  conditions: os=darwin & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-freebsd-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-freebsd-arm64@npm:7.1.2"
-  conditions: os=freebsd & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-freebsd-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-freebsd-x64@npm:7.1.2"
-  conditions: os=freebsd & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-arm64@npm:7.1.2"
-  conditions: os=linux & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-arm@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-arm@npm:7.1.2"
-  conditions: os=linux & cpu=arm
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-loong64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-loong64@npm:7.1.2"
-  conditions: os=linux & cpu=loong64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-mips64el@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-mips64el@npm:7.1.2"
-  conditions: os=linux & cpu=mips64el
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-ppc64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-ppc64@npm:7.1.2"
-  conditions: os=linux & cpu=ppc64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-riscv64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-riscv64@npm:7.1.2"
-  conditions: os=linux & cpu=riscv64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-s390x@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-s390x@npm:7.1.2"
-  conditions: os=linux & cpu=s390x
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-linux-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-linux-x64@npm:7.1.2"
-  conditions: os=linux & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-netbsd-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-netbsd-arm64@npm:7.1.2"
-  conditions: os=netbsd & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-netbsd-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-netbsd-x64@npm:7.1.2"
-  conditions: os=netbsd & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-openbsd-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-openbsd-arm64@npm:7.1.2"
-  conditions: os=openbsd & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-openbsd-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-openbsd-x64@npm:7.1.2"
-  conditions: os=openbsd & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-sunos-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-sunos-x64@npm:7.1.2"
-  conditions: os=sunos & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-win32-arm64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-win32-arm64@npm:7.1.2"
-  conditions: os=win32 & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@typescript/typescript-win32-x64@npm:7.1.2":
-  version: 7.1.2
-  resolution: "@typescript/typescript-win32-x64@npm:7.1.2"
-  conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
@@ -4844,41 +4640,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxlint-config-recommended@npm:^1.2.1":
+"oxlint-config-recommended@npm:^1.3.0":
   version: 1.3.0
   resolution: "oxlint-config-recommended@npm:1.3.0"
   peerDependencies:
     oxlint: ">=1.89.0"
   checksum: 10c0/276f6cf78e3e6db48cb0b6708fe0e7d55598748da030b415d0904ab7148f4fdebdc815fa1604ba39570bdef6799c4bc751dc5c45ffeb39b4a9387d65cf7e80ef
-  languageName: node
-  linkType: hard
-
-"oxlint-tsgolint@npm:^7.0.2005":
-  version: 7.1.2000
-  resolution: "oxlint-tsgolint@npm:7.1.2000"
-  dependencies:
-    "@oxlint-tsgolint/darwin-arm64": "npm:7.1.2000"
-    "@oxlint-tsgolint/darwin-x64": "npm:7.1.2000"
-    "@oxlint-tsgolint/linux-arm64": "npm:7.1.2000"
-    "@oxlint-tsgolint/linux-x64": "npm:7.1.2000"
-    "@oxlint-tsgolint/win32-arm64": "npm:7.1.2000"
-    "@oxlint-tsgolint/win32-x64": "npm:7.1.2000"
-  dependenciesMeta:
-    "@oxlint-tsgolint/darwin-arm64":
-      optional: true
-    "@oxlint-tsgolint/darwin-x64":
-      optional: true
-    "@oxlint-tsgolint/linux-arm64":
-      optional: true
-    "@oxlint-tsgolint/linux-x64":
-      optional: true
-    "@oxlint-tsgolint/win32-arm64":
-      optional: true
-    "@oxlint-tsgolint/win32-x64":
-      optional: true
-  bin:
-    tsgolint: ./bin/tsgolint.js
-  checksum: 10c0/dfb96ac1f1c444cb38fee8d206419ecf84ed02d90233fca09bdc22a220d92c39965d269b501fa30e8f44ec01187c84c46762d8ec31c338cec3841deac69f2ef2
   languageName: node
   linkType: hard
 
@@ -5149,7 +4916,7 @@ __metadata:
   dependencies:
     "@1stg/commitlint-config": "npm:^8.0.0"
     "@1stg/nano-staged": "npm:^2.0.0"
-    "@1stg/oxlint-config": "npm:^1.0.0"
+    "@1stg/oxlint-config": "npm:^1.4.0"
     "@1stg/prettier-config": "npm:^7.0.0"
     "@1stg/simple-git-hooks": "npm:^3.0.0"
     "@1stg/tsconfig": "npm:^5.0.0"
@@ -5161,7 +4928,6 @@ __metadata:
     "@types/jest": "npm:^30.0.0"
     "@types/mock-fs": "npm:^4.13.4"
     "@types/picomatch": "npm:^4.0.0"
-    "@typescript/native": "npm:typescript@^7.1.2"
     "@unts/patch-package": "npm:^8.1.1"
     clean-pkg-json: "npm:^2.0.0"
     ignore: "npm:^7.0.5"
@@ -5171,7 +4937,6 @@ __metadata:
     nano-staged: "npm:^1.0.0"
     npm-run-all2: "npm:^9.1.0"
     oxlint: "npm:^1.100.0"
-    oxlint-tsgolint: "npm:^7.0.2005"
     picocolors: "npm:^1.1.1"
     picomatch: "npm:^4.0.2"
     prettier: "npm:^3.5.3"
@@ -5183,6 +4948,7 @@ __metadata:
     ts-jest: "npm:^29.4.16"
     ts-node: "npm:^10.9.2"
     tsdown: "npm:^0.23.13"
+    tsrs: "npm:^7.1.2"
     typescript: "npm:@typescript/typescript6@^6.0.2"
   peerDependencies:
     prettier: ^3.0.0
@@ -5806,6 +5572,42 @@ __metadata:
   version: 2.9.1
   resolution: "tslib@npm:2.9.1"
   checksum: 10c0/8ff46e7a4d19fa62c23483c89cf5ccc3906e742ef6e6d60bd3826b686143b300b4f6f04161cc1cf31a6b11fe70e1058ae4d4e4a108b5c68326d469684736a83c
+  languageName: node
+  linkType: hard
+
+"tsrs@npm:^7.1.2":
+  version: 7.1.2
+  resolution: "tsrs@npm:7.1.2"
+  dependencies:
+    "@tsrs/darwin-arm64": "npm:7.1.2"
+    "@tsrs/darwin-x64": "npm:7.1.2"
+    "@tsrs/linux-arm64-gnu": "npm:7.1.2"
+    "@tsrs/linux-arm64-musl": "npm:7.1.2"
+    "@tsrs/linux-x64-gnu": "npm:7.1.2"
+    "@tsrs/linux-x64-musl": "npm:7.1.2"
+    "@tsrs/win32-arm64": "npm:7.1.2"
+    "@tsrs/win32-x64": "npm:7.1.2"
+  dependenciesMeta:
+    "@tsrs/darwin-arm64":
+      optional: true
+    "@tsrs/darwin-x64":
+      optional: true
+    "@tsrs/linux-arm64-gnu":
+      optional: true
+    "@tsrs/linux-arm64-musl":
+      optional: true
+    "@tsrs/linux-x64-gnu":
+      optional: true
+    "@tsrs/linux-x64-musl":
+      optional: true
+    "@tsrs/win32-arm64":
+      optional: true
+    "@tsrs/win32-x64":
+      optional: true
+  bin:
+    tsrs: ./bin/tsrs
+    tsrs-lint: ./bin/tsrs-lint
+  checksum: 10c0/b7f8b66b6755314fe8e5bdee7c3ce1f2895620bc75a81062e27f4b17a5dde9e50497bde28bc31730a553f13e9c3923d9cd7238c9c1c9092d23c7e3e6df43e0a2
   languageName: node
   linkType: hard
 

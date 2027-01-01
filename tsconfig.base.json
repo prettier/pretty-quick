@@ -1,5 +1,5 @@
 {
-  // used by ESLint
+  // used by tsrs
   "extends": "./tsconfig.lib",
   "compilerOptions": {
     "paths": {
