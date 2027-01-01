@@ -8,6 +8,7 @@ export interface PrettyQuickOptions {
   bail: boolean
   check: boolean
   ignorePath: string[] | string
+  triggerFullCheck: string[] | string
   resolveConfig: boolean
   verbose: boolean
   onFoundSinceRevision(name: string, revision: string | null): void

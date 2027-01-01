@@ -1,3 +1,4 @@
+import fs from 'fs'
 import path from 'path'
 
 import { findUp } from '@pkgr/core'
@@ -21,7 +22,8 @@ const runGit = (directory: string, args: string[]) =>
     },
   })
 
-const getLines = (tinyexecOutput: Output) => tinyexecOutput.stdout.split('\n')
+const getNullDelimited = (tinyexecOutput: Output) =>
+  tinyexecOutput.stdout.split('\0')
 
 const getDefaultBranch = async (directory: string) => {
   const config = await runGit(directory, [
@@ -84,12 +86,13 @@ export const getChangedFiles = async (
   staged?: boolean | undefined,
 ) =>
   [
-    ...getLines(
+    ...getNullDelimited(
       await runGit(
         directory,
         [
           'diff',
           '--name-only',
+          '-z',
           staged ? '--cached' : null,
           '--diff-filter=ACMRTUB',
           revision,
@@ -98,9 +101,10 @@ export const getChangedFiles = async (
     ),
     ...(staged
       ? []
-      : getLines(
+      : getNullDelimited(
           await runGit(directory, [
             'ls-files',
+            '-z',
             '--others',
             '--exclude-standard',
           ]),
@@ -109,6 +113,14 @@ export const getChangedFiles = async (
 
 export const getUnstagedChangedFiles = (directory: string) =>
   getChangedFiles(directory, null, false)
+
+/** Every tracked file that exists in the working tree, for a full check. */
+export const getTrackedFiles = async (directory: string) => {
+  const output = await runGit(directory, ['ls-files', '-z'])
+  return getNullDelimited(output)
+    .filter(Boolean)
+    .filter(file => fs.existsSync(path.join(directory, file)))
+}
 
 export const stageFiles = async (directory: string, files: string[]) => {
   const maxArguments = 100

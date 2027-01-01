@@ -25,7 +25,14 @@ const mockGitFs = (
     }
     switch (args[0]) {
       case 'ls-files': {
-        return { stdout: '' }
+        if (args.includes('--others')) {
+          return { stdout: '' }
+        }
+        return {
+          stdout: args.includes('-z')
+            ? './raz.js\0./foo.js\0./bar.md\0./clean.js\0./deleted.js\0'
+            : './raz.js\n./foo.js\n./bar.md\n./clean.js\n',
+        }
       }
       case 'diff': {
         return args[2] === '--cached'
@@ -383,6 +390,46 @@ describe('with git', () => {
       ignorePath: ['/.ignoreA', '/.ignoreB'],
     })
     expect(onFoundChangedFiles).toHaveBeenCalledWith(['./keep.js'])
+  })
+
+  test('with --trigger-full-check checks every tracked file when a given file changed', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('./pnpm-lock.yaml\n', {
+      '/pnpm-lock.yaml': '',
+      '/clean.js': 'clean()',
+    })
+    await prettyQuick('root', {
+      since: 'banana',
+      onFoundChangedFiles,
+      triggerFullCheck: 'pnpm-lock.yaml',
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith([
+      './raz.js',
+      './foo.js',
+      './bar.md',
+      './clean.js',
+    ])
+  })
+
+  test('with --trigger-full-check keeps the diff when no given file changed', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('', { '/clean.js': 'clean()' })
+    await prettyQuick('root', {
+      since: 'banana',
+      onFoundChangedFiles,
+      triggerFullCheck: ['pnpm-lock.yaml', '.prettierrc'],
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./foo.js', './bar.md'])
+  })
+
+  test('keeps the diff when --trigger-full-check is not set', async () => {
+    const onFoundChangedFiles = jest.fn()
+    mockGitFs('', { '/clean.js': 'clean()' })
+    await prettyQuick('root', {
+      since: 'banana',
+      onFoundChangedFiles,
+    })
+    expect(onFoundChangedFiles).toHaveBeenCalledWith(['./foo.js', './bar.md'])
   })
 
   test('with --ignore-path array keeps negations local to each file', async () => {

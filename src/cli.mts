@@ -9,6 +9,7 @@ const args = mri(process.argv.slice(2), {
   alias: {
     'resolve-config': 'resolveConfig',
     'ignore-path': 'ignorePath',
+    'trigger-full-check': 'triggerFullCheck',
   },
 })
 

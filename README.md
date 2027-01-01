@@ -98,6 +98,16 @@ Prevent `git commit` if any files are fixed.
 
 Check that files are correctly formatted, but don't format them. This is useful on CI to verify that all changed files in the current branch were correctly formatted.
 
+### `--trigger-full-check`
+
+When one of the given files changed, check or format every tracked file instead of only the changed ones. A dependency update can change how unchanged files format, and this catches that on CI.
+
+```sh
+pretty-quick --check --trigger-full-check pnpm-lock.yaml
+```
+
+Repeat the flag to watch several files, for example `pretty-quick --trigger-full-check pnpm-lock.yaml --trigger-full-check .prettierrc`. A glob works too. Without a matching change, only the changed files are processed.
+
 ### `--no-resolve-config`
 
 Do not resolve prettier config when determining which files to format, just use standard set of supported file types & extensions prettier supports. This may be useful if you do not need any customization and see performance issues.
