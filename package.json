@@ -75,7 +75,13 @@
     "tinyexec": "^1.0.1"
   },
   "devDependencies": {
-    "@1stg/common-config": "^17.0.0",
+    "@1stg/commitlint-config": "^8.0.0",
+    "@1stg/eslint-config": "^12.0.0",
+    "@1stg/nano-staged": "^2.0.0",
+    "@1stg/oxlint-config": "^1.0.0",
+    "@1stg/prettier-config": "^7.0.0",
+    "@1stg/simple-git-hooks": "^3.0.0",
+    "@1stg/tsconfig": "^5.0.0",
     "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.0.0",
     "@commitlint/cli": "^21.0.0",
