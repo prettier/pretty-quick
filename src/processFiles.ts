@@ -1,5 +1,5 @@
-import fs from 'fs/promises'
-import path from 'path'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
 import { format, check as prettierCheck, resolveConfig } from 'prettier'
 
@@ -9,7 +9,13 @@ import { withFileContext } from './utils.js'
 export default async function processFiles(
   directory: string,
   files: string[],
-  { check, config, onExamineFile, onCheckFile, onWriteFile }: Partial<PrettyQuickOptions> = {},
+  {
+    check,
+    config,
+    onExamineFile,
+    onCheckFile,
+    onWriteFile,
+  }: Partial<PrettyQuickOptions> = {},
 ) {
   return Promise.all(
     files.map(

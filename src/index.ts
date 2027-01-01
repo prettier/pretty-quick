@@ -35,7 +35,8 @@ export = async function prettyQuick(
   }
   const directory = scm.rootDirectory
 
-  const revision = since || (await scm.getSinceRevision(directory, { staged, branch }))
+  const revision =
+    since || (await scm.getSinceRevision(directory, { staged, branch }))
 
   onFoundSinceRevision?.(scm.name, revision)
 
@@ -47,18 +48,30 @@ export = async function prettyQuick(
 
   const patternMatcher = createMatcher(pattern)
 
-  const isFileSupportedExtension = withFileContext(isSupportedExtension(resolveConfig))
+  const isFileSupportedExtension = withFileContext(
+    isSupportedExtension(resolveConfig),
+  )
 
-  const unfilteredChangedFiles = await scm.getChangedFiles(directory, revision, staged)
+  const unfilteredChangedFiles = await scm.getChangedFiles(
+    directory,
+    revision,
+    staged,
+  )
   const changedFiles = await filterAsync(
-    unfilteredChangedFiles.filter(patternMatcher).filter(rootIgnorer).filter(cwdIgnorer),
+    unfilteredChangedFiles
+      .filter(patternMatcher)
+      .filter(rootIgnorer)
+      .filter(cwdIgnorer),
     isFileSupportedExtension,
   )
 
   const unfilteredStagedFiles = await scm.getUnstagedChangedFiles(directory)
   const unstagedFiles = staged
     ? await filterAsync(
-        unfilteredStagedFiles.filter(patternMatcher).filter(rootIgnorer).filter(cwdIgnorer),
+        unfilteredStagedFiles
+          .filter(patternMatcher)
+          .filter(rootIgnorer)
+          .filter(cwdIgnorer),
         isFileSupportedExtension,
       )
     : []

@@ -1,5 +1,5 @@
-import fs from 'fs/promises'
-import path from 'path'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
 import { tryFile } from '@pkgr/core'
 import ignore from 'ignore'
@@ -35,7 +35,9 @@ export default async function createIgnorer(
   // file cannot re-include a path ignored by another file.
   return (filepath: string) => {
     const normalized = path.normalize(filepath)
-    const relative = normalized.startsWith(prefix) ? normalized.slice(prefix.length) : normalized
+    const relative = normalized.startsWith(prefix)
+      ? normalized.slice(prefix.length)
+      : normalized
     return filters.every(filter => filter(relative))
   }
 }

@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 
 import { findUp } from '@pkgr/core'
 import { Output, exec } from 'tinyexec'
@@ -24,7 +24,11 @@ const runGit = (directory: string, args: string[]) =>
 const getLines = (tinyexecOutput: Output) => tinyexecOutput.stdout.split('\n')
 
 const getDefaultBranch = async (directory: string) => {
-  const config = await runGit(directory, ['config', '--get', 'init.defaultBranch'])
+  const config = await runGit(directory, [
+    'config',
+    '--get',
+    'init.defaultBranch',
+  ])
   const branch = config.stdout.replace(/\r?\n$/, '')
   if (!branch) {
     return 'master'
@@ -32,7 +36,12 @@ const getDefaultBranch = async (directory: string) => {
 
   // An existing repository may predate the user's Git configuration.
   const ref = `refs/heads/${branch}`
-  const { exitCode } = await runGit(directory, ['show-ref', '--verify', '--quiet', ref])
+  const { exitCode } = await runGit(directory, [
+    'show-ref',
+    '--verify',
+    '--quiet',
+    ref,
+  ])
   return exitCode === 0 ? ref : 'master'
 }
 
@@ -51,11 +60,18 @@ export const getSinceRevision = async (
       revision = revisionOutput.stdout.trim()
     }
 
-    const revParseOutput = await runGit(directory, ['rev-parse', '--short', revision])
+    const revParseOutput = await runGit(directory, [
+      'rev-parse',
+      '--short',
+      revision,
+    ])
     return revParseOutput.stdout.trim()
   } catch (err) {
     const error = err as Error
-    if (/HEAD/.test(error.message) || (staged && /Needed a single revision/.test(error.message))) {
+    if (
+      /HEAD/.test(error.message) ||
+      (staged && /Needed a single revision/.test(error.message))
+    ) {
       return null
     }
     throw error
@@ -82,7 +98,13 @@ export const getChangedFiles = async (
     ),
     ...(staged
       ? []
-      : getLines(await runGit(directory, ['ls-files', '--others', '--exclude-standard']))),
+      : getLines(
+          await runGit(directory, [
+            'ls-files',
+            '--others',
+            '--exclude-standard',
+          ]),
+        )),
   ].filter(Boolean)
 
 export const getUnstagedChangedFiles = (directory: string) =>

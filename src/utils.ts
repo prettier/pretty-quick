@@ -1,12 +1,15 @@
-export const filterAsync = async <T>(items: T[], predicate: (item: T) => Promise<boolean>) => {
+export const filterAsync = async <T>(
+  items: T[],
+  predicate: (item: T) => Promise<boolean>,
+) => {
   const boolItems = await Promise.all(items.map(predicate))
   return items.filter((_, i) => boolItems[i])
 }
 
-const isError =
+const isError = (error: unknown): error is Error =>
   typeof Error.isError === 'function'
-    ? Error.isError
-    : (error: unknown): error is Error => error instanceof Error
+    ? Error.isError(error)
+    : error instanceof Error
 
 const getErrorDetail = (error: unknown) => {
   try {
