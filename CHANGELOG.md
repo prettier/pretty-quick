@@ -1,5 +1,19 @@
 # pretty-quick
 
+## 5.0.0-next.3
+
+### Minor Changes
+
+- [#230](https://github.com/prettier/pretty-quick/pull/230) [`4d943b8`](https://github.com/prettier/pretty-quick/commit/4d943b851f468abae24cdac02116cd88b2be7c13) Thanks [@DerekGang](https://github.com/DerekGang)! - feat: support multiple `--ignore-path` flags
+
+### Patch Changes
+
+- [#231](https://github.com/prettier/pretty-quick/pull/231) [`f547ef3`](https://github.com/prettier/pretty-quick/commit/f547ef32fb6733671d61a340f88903d6f0a52b5e) Thanks [@Bynlk](https://github.com/Bynlk)! - Use the locally available Git `init.defaultBranch` before falling back to `master`.
+
+- [#232](https://github.com/prettier/pretty-quick/pull/232) [`6187649`](https://github.com/prettier/pretty-quick/commit/61876495271e8c878ac34c79cf273521d026eadc) Thanks [@Bynlk](https://github.com/Bynlk)! - Include the file name in formatting errors and keep the CLI error output concise.
+
+- [#235](https://github.com/prettier/pretty-quick/pull/235) [`32e894a`](https://github.com/prettier/pretty-quick/commit/32e894aea17b1280ca9212de554b6819798e89da) Thanks [@luojisama](https://github.com/luojisama)! - fix: match anchored working-directory ignore rules against paths relative to that directory
+
 ## 5.0.0-next.2
 
 ### Major Changes

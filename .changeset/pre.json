@@ -7,6 +7,10 @@
   "changesets": [
     "good-cougars-obey",
     "great-panthers-shout",
-    "heavy-rabbits-repeat"
+    "heavy-rabbits-repeat",
+    "local-default-branch",
+    "name-failing-files",
+    "nested-ignore-rules",
+    "short-lions-smile"
   ]
 }
