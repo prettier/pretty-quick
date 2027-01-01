@@ -1,5 +1,3 @@
-/* eslint-disable unicorn-x/filename-case */
-
 import path from 'path'
 
 import picomatch from 'picomatch'

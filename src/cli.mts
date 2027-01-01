@@ -74,7 +74,6 @@ const main = async () => {
         '✗ Failed to stage some or all of the above file(s). Please stage changes made by Prettier before committing.',
       )
     }
-    // eslint-disable-next-line n/no-process-exit
     process.exit(1) // ensure git hooks abort
   }
 }

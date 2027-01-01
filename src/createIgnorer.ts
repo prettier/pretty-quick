@@ -1,5 +1,3 @@
-/* eslint-disable unicorn-x/filename-case */
-
 import fs from 'fs/promises'
 import path from 'path'
 

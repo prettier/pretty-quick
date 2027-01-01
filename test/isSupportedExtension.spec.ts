@@ -1,5 +1,3 @@
-/* eslint-disable unicorn-x/filename-case */
-
 import mock from 'mock-fs'
 import { getFileInfo } from 'prettier'
 
