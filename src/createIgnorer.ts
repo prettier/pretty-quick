@@ -37,9 +37,7 @@ export default async function createIgnorer(
   // file cannot re-include a path ignored by another file.
   return (filepath: string) => {
     const normalized = path.normalize(filepath)
-    const relative = normalized.startsWith(prefix)
-      ? normalized.slice(prefix.length)
-      : normalized
+    const relative = normalized.startsWith(prefix) ? normalized.slice(prefix.length) : normalized
     return filters.every(filter => filter(relative))
   }
 }
