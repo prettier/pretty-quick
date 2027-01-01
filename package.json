@@ -103,10 +103,6 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.79.0"
   },
-  "resolutions": {
-    "prettier": "^3.5.3",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
-  },
   "publishConfig": {
     "provenance": true
   },
