@@ -1,9 +1,10 @@
 import { createFixture } from 'fs-fixture'
+import type { FsFixture } from 'fs-fixture'
 import { format, resolveConfig } from 'prettier'
 
 import processFiles from 'pretty-quick/processFiles'
 
-let fixture: Awaited<ReturnType<typeof createFixture>>
+let fixture: FsFixture
 
 beforeEach(async () => {
   fixture = await createFixture({

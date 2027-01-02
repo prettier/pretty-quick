@@ -1,9 +1,10 @@
 import { createFixture } from 'fs-fixture'
+import type { FsFixture } from 'fs-fixture'
 import { getFileInfo } from 'prettier'
 
 import isSupportedExtension from 'pretty-quick/isSupportedExtension'
 
-let fixture: Awaited<ReturnType<typeof createFixture>>
+let fixture: FsFixture
 
 beforeEach(async () => {
   fixture = await createFixture({

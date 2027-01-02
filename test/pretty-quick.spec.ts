@@ -1,10 +1,11 @@
 import { createFixture } from 'fs-fixture'
+import type { FsFixture } from 'fs-fixture'
 
 import prettyQuick from 'pretty-quick'
 
 jest.mock('tinyexec')
 
-let fixture: Awaited<ReturnType<typeof createFixture>>
+let fixture: FsFixture
 
 afterEach(async () => {
   await fixture.rm()

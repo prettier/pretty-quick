@@ -1,9 +1,10 @@
 import { createFixture } from 'fs-fixture'
+import type { FsFixture } from 'fs-fixture'
 import * as tinyexec from 'tinyexec'
 
 import prettyQuick from 'pretty-quick'
 
-let fixture: Awaited<ReturnType<typeof createFixture>>
+let fixture: FsFixture
 
 afterEach(async () => {
   await fixture.rm()
