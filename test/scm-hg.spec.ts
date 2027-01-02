@@ -1,5 +1,4 @@
 import fs from 'node:fs'
-import path from 'node:path'
 
 import { createFixture } from 'fs-fixture'
 import type { FileTree, FsFixture } from 'fs-fixture'
@@ -16,7 +15,6 @@ const mockHgRoot = async (additionalFiles?: FileTree) => {
     '.hg': {},
     ...additionalFiles,
   })
-  return fixture
 }
 
 const mockHgFs = async (additionalFiles?: FileTree) => {
@@ -52,7 +50,6 @@ const mockHgFs = async (additionalFiles?: FileTree) => {
       }
     }
   })
-  return fixture
 }
 
 afterEach(async () => {
@@ -77,7 +74,7 @@ describe('with hg', () => {
     await mockHgRoot({
       'other-dir': {},
     })
-    await prettyQuick(path.join(fixture.path, 'other-dir'))
+    await prettyQuick(fixture.getPath('other-dir'))
     expect(tinyexec.exec).toHaveBeenCalledWith(
       'hg',
       ['debugancestor', 'tip', 'default'],
@@ -271,7 +268,7 @@ describe('with hg', () => {
   test('with --ignore-path to ignore files matching patterns from the working directories .ignorePath', async () => {
     const onWriteFile = jest.fn()
     await mockHgFs({
-      '.ignorePath': '*.md',
+      'sub-directory/.ignorePath': '*.md',
     })
     await prettyQuick(fixture.getPath('sub-directory'), {
       since: 'banana',

@@ -1,5 +1,4 @@
 import fs from 'node:fs'
-import path from 'node:path'
 
 import { createFixture } from 'fs-fixture'
 import type { FileTree, FsFixture } from 'fs-fixture'
@@ -14,7 +13,6 @@ const mockGitRoot = async (additionalFiles?: FileTree) => {
     '.git': {},
     ...additionalFiles,
   })
-  return fixture
 }
 
 const mockGitFs = async (
@@ -53,7 +51,6 @@ const mockGitFs = async (
       }
     }
   })
-  return fixture
 }
 
 afterEach(async () => {
@@ -81,7 +78,7 @@ describe('with git', () => {
       'other-dir': {},
     })
 
-    await prettyQuick(path.join(fixture.path, 'other-dir'))
+    await prettyQuick(fixture.getPath('other-dir'))
 
     expect(tinyexec.exec).toHaveBeenCalledWith(
       'git',
