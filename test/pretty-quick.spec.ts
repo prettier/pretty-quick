@@ -1,17 +1,21 @@
-import mock from 'mock-fs'
+import { createFixture } from 'fs-fixture'
 
 import prettyQuick from 'pretty-quick'
 
 jest.mock('tinyexec')
 
-afterEach(() => mock.restore())
+let fixture: Awaited<ReturnType<typeof createFixture>>
+
+afterEach(async () => {
+  await fixture.rm()
+})
 
 test('throws an error when no vcs is found', async () => {
-  mock({
+  fixture = await createFixture({
     'root/README.md': '',
   })
 
-  await expect(() => prettyQuick('root')).rejects.toThrow(
+  await expect(() => prettyQuick(fixture.getPath('root'))).rejects.toThrow(
     'Unable to detect a source control manager.',
   )
 })
