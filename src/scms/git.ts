@@ -83,7 +83,7 @@ export const getSinceRevision = async (
 export const getChangedFiles = async (
   directory: string,
   revision: string | null,
-  staged?: boolean | undefined,
+  staged?: boolean,
 ) =>
   [
     ...getLines(

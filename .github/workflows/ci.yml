@@ -56,9 +56,6 @@ jobs:
       - name: Lint
         if: ${{ matrix.node == 24 }}
         run: yarn lint
-        env:
-          EFF_NO_LINK_RULES: true
-          PARSER_NO_WATCH: true
 
       - name: Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
