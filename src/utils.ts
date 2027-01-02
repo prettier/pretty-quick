@@ -6,7 +6,7 @@ export const filterAsync = async <T>(
   return items.filter((_, i) => boolItems[i])
 }
 
-const isError = (error: unknown): error is Error =>
+export const isError = (error: unknown): error is Error =>
   typeof Error.isError === 'function'
     ? Error.isError(error)
     : error instanceof Error

@@ -3,6 +3,8 @@ import path from 'node:path'
 import { findUp } from '@pkgr/core'
 import { Output, exec } from 'tinyexec'
 
+import { isError } from '../utils.js'
+
 export const name = 'git'
 
 export const detect = (directory: string) => {
@@ -68,7 +70,7 @@ export const getSinceRevision = async (
     return revParseOutput.stdout.trim()
   } catch (err) {
     if (
-      err instanceof Error &&
+      isError(err) &&
       (/HEAD/.test(err.message) ||
         (staged && /Needed a single revision/.test(err.message)))
     ) {
