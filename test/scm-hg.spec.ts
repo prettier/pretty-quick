@@ -7,6 +7,8 @@ import * as tinyexec from 'tinyexec'
 import prettyQuick from 'pretty-quick'
 
 jest.mock('tinyexec')
+// Ignore any Git repository that may contain the fixture's temp directory.
+jest.mock('pretty-quick/scms/git', () => ({ detect: () => null }))
 
 let fixture: FsFixture
 

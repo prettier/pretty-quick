@@ -1,22 +1,12 @@
-import { createFixture } from 'fs-fixture'
-import type { FsFixture } from 'fs-fixture'
-
 import prettyQuick from 'pretty-quick'
 
 jest.mock('tinyexec')
-
-let fixture: FsFixture
-
-afterEach(async () => {
-  await fixture.rm()
-})
+// Keep SCM detection independent of where TMPDIR points.
+jest.mock('pretty-quick/scms/git', () => ({ detect: () => null }))
+jest.mock('pretty-quick/scms/hg', () => ({ detect: () => null }))
 
 test('throws an error when no vcs is found', async () => {
-  fixture = await createFixture({
-    'root/README.md': '',
-  })
-
-  await expect(() => prettyQuick(fixture.getPath('root'))).rejects.toThrow(
+  await expect(() => prettyQuick('root')).rejects.toThrow(
     'Unable to detect a source control manager.',
   )
 })
