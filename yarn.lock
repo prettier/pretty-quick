@@ -2217,15 +2217,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/mock-fs@npm:^4.13.4":
-  version: 4.13.4
-  resolution: "@types/mock-fs@npm:4.13.4"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10c0/687c8e36d91031529924fd89011b7a87167ea33a1b92a9d845f0feb1a5157f168412c62ee308e57b9a71fd938197b4c71ca1784eb44e8a7cbdd816011ffd7f65
-  languageName: node
-  linkType: hard
-
 "@types/node@npm:*":
   version: 26.6.12
   resolution: "@types/node@npm:26.6.12"
@@ -3419,6 +3410,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"fs-fixture@npm:^2.16.2":
+  version: 2.16.2
+  resolution: "fs-fixture@npm:2.16.2"
+  checksum: 10c0/3e03050e1d492ee17d3ef9d2de1c15a652fe2eab4f8e9bb8c1b87811fdaa857e36d8e6854bd3226a7dde562a91e2a2f30ade7c46d71414d1d6010d633353859e
+  languageName: node
+  linkType: hard
+
 "gensync@npm:^1.0.0-beta.2":
   version: 1.0.0-beta.2
   resolution: "gensync@npm:1.0.0-beta.2"
@@ -4454,13 +4452,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mock-fs@npm:^5.5.0":
-  version: 5.5.0
-  resolution: "mock-fs@npm:5.5.0"
-  checksum: 10c0/56539c9ab1d29b72c4b3b54f003808c7c51e5c82454a80fc46fd811f40401652da32412bbf26daa4eabff0e44a08eeafbeb6c885c60c1111b5429a4279efbda4
-  languageName: node
-  linkType: hard
-
 "mri@npm:^1.2.0":
   version: 1.2.0
   resolution: "mri@npm:1.2.0"
@@ -4926,13 +4917,12 @@ __metadata:
     "@pkgr/core": "npm:^0.3.3"
     "@total-typescript/ts-reset": "npm:^0.6.1"
     "@types/jest": "npm:^30.0.0"
-    "@types/mock-fs": "npm:^4.13.4"
     "@types/picomatch": "npm:^4.0.0"
     "@unts/patch-package": "npm:^8.1.1"
     clean-pkg-json: "npm:^2.0.0"
+    fs-fixture: "npm:^2.16.2"
     ignore: "npm:^7.0.5"
     jest: "npm:^30.5.2"
-    mock-fs: "npm:^5.5.0"
     mri: "npm:^1.2.0"
     nano-staged: "npm:^1.0.0"
     npm-run-all2: "npm:^9.1.0"

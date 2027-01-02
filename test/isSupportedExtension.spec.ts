@@ -1,65 +1,75 @@
-import mock from 'mock-fs'
+import { createFixture } from 'fs-fixture'
+import type { FsFixture } from 'fs-fixture'
 import { getFileInfo } from 'prettier'
 
 import isSupportedExtension from 'pretty-quick/isSupportedExtension'
 
-beforeEach(() => {
-  mock({
+let fixture: FsFixture
+
+beforeEach(async () => {
+  fixture = await createFixture({
     'banana.js': 'banana()',
     'banana.txt': 'yellow',
-    'bsym.js': mock.symlink({ path: 'banana.js' }),
-    'bsym.txt': mock.symlink({ path: 'banana.js' }), // Yes extensions don't match
-    dsym: mock.symlink({ path: 'subdir' }),
+    'bsym.js': api => api.symlink('banana.js'),
+    'bsym.txt': api => api.symlink('banana.js'), // Yes extensions don't match
+    dsym: api => api.symlink('subdir'),
     subdir: {},
   })
 })
 
-afterEach(() => {
-  mock.restore()
+afterEach(async () => {
+  await fixture.rm()
   jest.clearAllMocks()
 })
 
 test('return true when file with supported extension passed in', async () => {
-  expect(await isSupportedExtension(true)('banana.js')).toEqual(true)
-  expect(getFileInfo).toHaveBeenCalledWith('banana.js', {
-    file: 'banana.js',
+  const file = fixture.getPath('banana.js')
+  expect(await isSupportedExtension(true)(file)).toEqual(true)
+  expect(getFileInfo).toHaveBeenCalledWith(file, {
+    file,
     resolveConfig: true,
   })
 })
 
 test('return false when file with not supported extension passed in', async () => {
-  expect(await isSupportedExtension(true)('banana.txt')).toEqual(false)
-  expect(getFileInfo).toHaveBeenCalledWith('banana.txt', {
-    file: 'banana.txt',
+  const file = fixture.getPath('banana.txt')
+  expect(await isSupportedExtension(true)(file)).toEqual(false)
+  expect(getFileInfo).toHaveBeenCalledWith(file, {
+    file,
     resolveConfig: true,
   })
 })
 
 test('do not resolve config when false passed', async () => {
-  expect(await isSupportedExtension(false)('banana.txt')).toEqual(false)
-  expect(getFileInfo).toHaveBeenCalledWith('banana.txt', {
-    file: 'banana.txt',
+  const file = fixture.getPath('banana.txt')
+  expect(await isSupportedExtension(false)(file)).toEqual(false)
+  expect(getFileInfo).toHaveBeenCalledWith(file, {
+    file,
     resolveConfig: false,
   })
 })
 
 test('return true when file symlink with supported extension passed in', async () => {
-  expect(await isSupportedExtension(true)('bsym.js')).toEqual(true)
-  expect(getFileInfo).toHaveBeenCalledWith('bsym.js', {
-    file: 'bsym.js',
+  const file = fixture.getPath('bsym.js')
+  expect(await isSupportedExtension(true)(file)).toEqual(true)
+  expect(getFileInfo).toHaveBeenCalledWith(file, {
+    file,
     resolveConfig: true,
   })
 })
 
 test('return false when file symlink with unsupported extension passed in', async () => {
-  expect(await isSupportedExtension(true)('bsym.txt')).toEqual(false)
-  expect(getFileInfo).toHaveBeenCalledWith('bsym.txt', {
-    file: 'bsym.txt',
+  const file = fixture.getPath('bsym.txt')
+  expect(await isSupportedExtension(true)(file)).toEqual(false)
+  expect(getFileInfo).toHaveBeenCalledWith(file, {
+    file,
     resolveConfig: true,
   })
 })
 
 test('return false when directory symlink passed in', async () => {
-  expect(await isSupportedExtension(true)('dsym')).toEqual(false)
+  expect(await isSupportedExtension(true)(fixture.getPath('dsym'))).toEqual(
+    false,
+  )
   expect(getFileInfo).not.toHaveBeenCalled()
 })
