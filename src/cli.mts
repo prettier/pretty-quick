@@ -4,7 +4,7 @@ import mri from 'mri'
 import picocolors from 'picocolors'
 
 import prettyQuick from './index.js'
-import { isError } from './utils.js'
+import { getErrorDetail } from './utils.js'
 
 const args = mri(process.argv.slice(2), {
   alias: {
@@ -86,6 +86,6 @@ const main = async () => {
 }
 
 void main().catch((error: unknown) => {
-  console.error(isError(error) ? error.message : String(error))
+  console.error(getErrorDetail(error))
   process.exitCode = 1
 })

@@ -11,7 +11,7 @@ export const isError = (error: unknown): error is Error =>
     ? Error.isError(error)
     : error instanceof Error
 
-const getErrorDetail = (error: unknown) => {
+export const getErrorDetail = (error: unknown) => {
   try {
     return String(isError(error) ? error.message : error)
   } catch {
