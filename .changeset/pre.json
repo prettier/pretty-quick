@@ -1,16 +1,4 @@
 {
   "mode": "pre",
-  "tag": "next",
-  "initialVersions": {
-    "pretty-quick": "4.2.0"
-  },
-  "changesets": [
-    "good-cougars-obey",
-    "great-panthers-shout",
-    "heavy-rabbits-repeat",
-    "local-default-branch",
-    "name-failing-files",
-    "nested-ignore-rules",
-    "short-lions-smile"
-  ]
+  "tag": "next"
 }

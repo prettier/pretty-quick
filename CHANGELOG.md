@@ -1,5 +1,29 @@
 # pretty-quick
 
+## 5.0.0-next.4
+
+### Major Changes
+
+- feat!: use async and batch stage commands
+
+- refactor!: bump `@pkgr/core` and `tinyexec`, drop `tslib`
+
+### Minor Changes
+
+- feat: support multiple `--ignore-path` flags
+
+- [#223](https://github.com/prettier/pretty-quick/pull/223) [`4dc1c48`](https://github.com/prettier/pretty-quick/commit/4dc1c48fae70a2bad230bf5bc686feec52ff5654) Thanks [@renovate](https://github.com/apps/renovate)! - chore: require Node.js >= 18 and update dependencies and tooling
+
+### Patch Changes
+
+- fix: tinyexec v1 is esm only, use 0.x instead temporarily
+
+- Use the locally available Git `init.defaultBranch` before falling back to `master`.
+
+- Include the file name in formatting errors and keep the CLI error output concise.
+
+- fix: match anchored working-directory ignore rules against paths relative to that directory
+
 ## 5.0.0-next.3
 
 ### Minor Changes
