@@ -4,6 +4,7 @@ import mri from 'mri'
 import picocolors from 'picocolors'
 
 import prettyQuick from './index.js'
+import { getErrorDetail } from './utils.js'
 
 const args = mri(process.argv.slice(2), {
   alias: {
@@ -80,12 +81,11 @@ const main = async () => {
         '✗ Failed to stage some or all of the above file(s). Please stage changes made by Prettier before committing.',
       )
     }
-    // eslint-disable-next-line n/no-process-exit
     process.exit(1) // ensure git hooks abort
   }
 }
 
 void main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : String(error))
+  console.error(getErrorDetail(error))
   process.exitCode = 1
 })

@@ -1,4 +1,4 @@
-import fs from 'fs'
+import fs from 'node:fs'
 
 import mock from 'mock-fs'
 import type FileSystem from 'mock-fs/lib/filesystem'
@@ -16,6 +16,8 @@ const mockHgFs = (additionalFiles?: FileSystem.DirectoryItems) => {
     ...additionalFiles,
   })
 
+  // Mocks return partial outputs, which Jest's loose Mock type accepts.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const execSpy = jest.spyOn(tinyexec, 'exec') as jest.Mock
   execSpy.mockImplementation((command: string, args: string[]) => {
     if (command !== 'hg') {
@@ -23,10 +25,10 @@ const mockHgFs = (additionalFiles?: FileSystem.DirectoryItems) => {
     }
     switch (args[0]) {
       case 'status': {
-        return { stdout: './foo.js\n' + './bar.md\n' }
+        return { stdout: './foo.js\n./bar.md\n' }
       }
       case 'diff': {
-        return { stdout: './foo.js\n' + './bar.md\n' }
+        return { stdout: './foo.js\n./bar.md\n' }
       }
       case 'add': {
         return { stdout: '' }
@@ -95,6 +97,8 @@ describe('with hg', () => {
       '/.hg': {},
     })
 
+    // Mocks return partial outputs, which Jest's loose Mock type accepts.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const execSpy = jest.spyOn(tinyexec, 'exec') as jest.Mock
     execSpy.mockImplementation(() => ({ stdout: 'banana' }))
 

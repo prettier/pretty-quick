@@ -1,7 +1,9 @@
-import path from 'path'
+import path from 'node:path'
 
 import { findUp } from '@pkgr/core'
 import { Output, exec } from 'tinyexec'
+
+import { isError } from '../utils.js'
 
 export const name = 'git'
 
@@ -67,21 +69,21 @@ export const getSinceRevision = async (
     ])
     return revParseOutput.stdout.trim()
   } catch (err) {
-    const error = err as Error
     if (
-      /HEAD/.test(error.message) ||
-      (staged && /Needed a single revision/.test(error.message))
+      isError(err) &&
+      (/HEAD/.test(err.message) ||
+        (staged && /Needed a single revision/.test(err.message)))
     ) {
       return null
     }
-    throw error
+    throw err
   }
 }
 
 export const getChangedFiles = async (
   directory: string,
   revision: string | null,
-  staged?: boolean | undefined,
+  staged?: boolean,
 ) =>
   [
     ...getLines(
@@ -125,6 +127,8 @@ export const stageFiles = async (directory: string, files: string[]) => {
   }, [])
 
   for (const batchedFiles of result) {
+    // Staging sequentially avoids conflicting Git index locks.
+    // oxlint-disable-next-line no-await-in-loop
     await runGit(directory, ['add', ...batchedFiles])
   }
 }

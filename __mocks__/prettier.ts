@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/require-await */
-
-import path from 'path'
+import path from 'node:path'
 
 export const format = jest.fn(async (input: string) => 'formatted:' + input)
 

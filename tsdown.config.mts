@@ -20,6 +20,8 @@ export default defineConfig([
     ...sharedConfig,
     format: 'cjs',
     // ESM only
-    noExternal: 'tinyexec',
+    deps: {
+      alwaysBundle: 'tinyexec',
+    },
   },
 ])

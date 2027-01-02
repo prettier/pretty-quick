@@ -1,19 +1,19 @@
-import { exec, Output, Result, TinyExec } from 'tinyexec'
+import { exec } from 'tinyexec'
 
 import { getSinceRevision } from 'pretty-quick/scms/git'
 
 jest.mock('tinyexec')
 
-const git = exec as jest.Mock<Result, Parameters<TinyExec>>
+const git = jest.mocked(exec)
 
 beforeEach(() => {
   git
     .mockReset()
-    .mockResolvedValue({ stdout: 'abc123\n', exitCode: 0 } as Output)
+    .mockResolvedValue({ stdout: 'abc123\n', stderr: '', exitCode: 0 })
 })
 
 test('uses the configured default branch when it exists locally', async () => {
-  git.mockResolvedValueOnce({ stdout: 'trunk\n', exitCode: 0 } as Output)
+  git.mockResolvedValueOnce({ stdout: 'trunk\n', stderr: '', exitCode: 0 })
   await getSinceRevision('.', {})
   expect(git.mock.calls.map(([, args]) => args)).toContainEqual([
     'merge-base',
@@ -26,7 +26,11 @@ test.each(['\n', '\r\n'])(
   'preserves non-breaking spaces in branch names before %j',
   async eol => {
     const branch = '\u00A0trunk\u00A0'
-    git.mockResolvedValueOnce({ stdout: branch + eol, exitCode: 0 } as Output)
+    git.mockResolvedValueOnce({
+      stdout: branch + eol,
+      stderr: '',
+      exitCode: 0,
+    })
     await getSinceRevision('.', {})
     expect(git.mock.calls.map(([, args]) => args)).toContainEqual([
       'merge-base',
@@ -38,8 +42,8 @@ test.each(['\n', '\r\n'])(
 
 test('falls back to master when the configured branch is absent', async () => {
   git
-    .mockResolvedValueOnce({ stdout: 'trunk\n', exitCode: 0 } as Output)
-    .mockResolvedValueOnce({ stdout: '', exitCode: 1 } as Output)
+    .mockResolvedValueOnce({ stdout: 'trunk\n', stderr: '', exitCode: 0 })
+    .mockResolvedValueOnce({ stdout: '', stderr: '', exitCode: 1 })
   await getSinceRevision('.', {})
   expect(git.mock.calls.map(([, args]) => args)).toContainEqual([
     'merge-base',
@@ -49,7 +53,7 @@ test('falls back to master when the configured branch is absent', async () => {
 })
 
 test('falls back to master without init.defaultBranch', async () => {
-  git.mockResolvedValueOnce({ stdout: '', exitCode: 1 } as Output)
+  git.mockResolvedValueOnce({ stdout: '', stderr: '', exitCode: 1 })
   await getSinceRevision('.', {})
   expect(git.mock.calls.map(([, args]) => args)).toContainEqual([
     'merge-base',

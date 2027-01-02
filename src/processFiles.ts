@@ -1,7 +1,5 @@
-/* eslint-disable unicorn-x/filename-case */
-
-import fs from 'fs/promises'
-import path from 'path'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
 import { format, check as prettierCheck, resolveConfig } from 'prettier'
 

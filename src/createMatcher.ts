@@ -1,6 +1,4 @@
-/* eslint-disable unicorn-x/filename-case */
-
-import path from 'path'
+import path from 'node:path'
 
 import picomatch from 'picomatch'
 

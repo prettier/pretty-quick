@@ -6,13 +6,12 @@ export const filterAsync = async <T>(
   return items.filter((_, i) => boolItems[i])
 }
 
-const isError =
+export const isError = (error: unknown): error is Error =>
   typeof Error.isError === 'function'
-    ? // eslint-disable-next-line @typescript-eslint/unbound-method
-      Error.isError
-    : (error: unknown): error is Error => error instanceof Error
+    ? Error.isError(error)
+    : error instanceof Error
 
-const getErrorDetail = (error: unknown) => {
+export const getErrorDetail = (error: unknown) => {
   try {
     return String(isError(error) ? error.message : error)
   } catch {
