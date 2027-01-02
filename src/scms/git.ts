@@ -67,14 +67,14 @@ export const getSinceRevision = async (
     ])
     return revParseOutput.stdout.trim()
   } catch (err) {
-    const error = err as Error
     if (
-      /HEAD/.test(error.message) ||
-      (staged && /Needed a single revision/.test(error.message))
+      err instanceof Error &&
+      (/HEAD/.test(err.message) ||
+        (staged && /Needed a single revision/.test(err.message)))
     ) {
       return null
     }
-    throw error
+    throw err
   }
 }
 
@@ -125,6 +125,8 @@ export const stageFiles = async (directory: string, files: string[]) => {
   }, [])
 
   for (const batchedFiles of result) {
+    // Staging sequentially avoids conflicting Git index locks.
+    // oxlint-disable-next-line no-await-in-loop
     await runGit(directory, ['add', ...batchedFiles])
   }
 }

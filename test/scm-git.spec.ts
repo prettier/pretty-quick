@@ -18,6 +18,8 @@ const mockGitFs = (
     ...additionalFiles,
   })
 
+  // Mocks return partial outputs, which Jest's loose Mock type accepts.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const xSpy = jest.spyOn(tinyexec, 'exec') as jest.Mock
   xSpy.mockImplementation((command: string, args: string[]) => {
     if (command !== 'git') {
@@ -30,7 +32,7 @@ const mockGitFs = (
       case 'diff': {
         return args[2] === '--cached'
           ? { stdout: './raz.js\n' }
-          : { stdout: './foo.js\n' + './bar.md\n' + additionalUnstaged }
+          : { stdout: `./foo.js\n./bar.md\n${additionalUnstaged}` }
       }
       case 'add': {
         return { stdout: '' }
@@ -144,6 +146,8 @@ describe('with git', () => {
       '/.git': {},
     })
 
+    // Mocks return partial outputs, which Jest's loose Mock type accepts.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const xSpy = jest.spyOn(tinyexec, 'exec') as jest.Mock
     xSpy.mockImplementation(() => ({ stdout: 'banana' }))
 

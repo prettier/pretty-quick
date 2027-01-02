@@ -71,6 +71,8 @@ export const stageFiles = async (directory: string, files: string[]) => {
   }, [])
 
   for (const batchedFiles of result) {
+    // Staging sequentially keeps one Mercurial command in flight at a time.
+    // oxlint-disable-next-line no-await-in-loop
     await runHg(directory, ['add', ...batchedFiles])
   }
 }

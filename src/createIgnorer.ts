@@ -10,18 +10,16 @@ export default async function createIgnorer(
   rootDirectory = directory,
 ) {
   const filenames = Array.isArray(filename) ? filename : [filename]
-  const filters: Array<(filepath: string) => boolean> = []
-
-  for (const name of filenames) {
-    const file = path.join(directory, name)
-
-    if (tryFile(file)) {
-      const filter = ignore()
+  const files = filenames
+    .map(name => path.join(directory, name))
+    .filter(file => tryFile(file))
+  const filters = await Promise.all(
+    files.map(async file =>
+      ignore()
         .add(await fs.readFile(file, 'utf8'))
-        .createFilter()
-      filters.push(filter)
-    }
-  }
+        .createFilter(),
+    ),
+  )
 
   if (filters.length === 0) {
     return () => true

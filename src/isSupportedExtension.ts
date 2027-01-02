@@ -1,10 +1,6 @@
 import fs from 'node:fs/promises'
 
-import {
-  type FileInfoOptions,
-  getFileInfo,
-  resolveConfig as prettierResolveConfig,
-} from 'prettier'
+import { getFileInfo, resolveConfig as prettierResolveConfig } from 'prettier'
 
 const isSupportedExtension =
   (resolveConfig?: boolean) => async (file: string) => {
@@ -18,9 +14,9 @@ const isSupportedExtension =
     if (stat?.isDirectory()) {
       return false
     }
-    const config = (await prettierResolveConfig(file, {
+    const config = await prettierResolveConfig(file, {
       editorconfig: true,
-    })) as FileInfoOptions
+    })
     const fileInfo = await getFileInfo(file, {
       resolveConfig,
       ...config,

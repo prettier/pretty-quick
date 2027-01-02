@@ -13,4 +13,5 @@ export default function detectScm(directory: string) {
       }
     }
   }
+  return null
 }

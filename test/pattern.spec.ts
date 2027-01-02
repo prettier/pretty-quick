@@ -20,6 +20,8 @@ describe('match pattern', () => {
       '/src/should-not-be-included/hello/zoo.js': "export const zoo = 'zoo'",
     })
 
+    // Mocks return partial outputs, which Jest's loose Mock type accepts.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const execSpy = jest.spyOn(tinyexec, 'exec') as jest.Mock
     execSpy.mockImplementation((_command: string, args: string[]) => {
       switch (args[0]) {
