@@ -58,7 +58,7 @@
     "format": "prettier --write .",
     "lint": "run-p 'lint:*'",
     "lint:ox": "oxlint .",
-    "lint:tsc": "tsrs -p tsconfig.base.json",
+    "lint:tsrs": "tsrs -p tsconfig.base.json",
     "prepare": "patch-package && simple-git-hooks",
     "release": "yarn build && clean-pkg-json && changeset publish",
     "test": "jest"
